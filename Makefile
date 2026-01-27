@@ -5,17 +5,17 @@
 ## file
 ##
 
-SRC	=	main.c 		\
+SRC	=	hash_function.c	\
 
 OBJ	=	$(SRC:.c=.o)
 
-NAME	=	secured
+NAME	=	lib_hashtable
 
 all:	$(NAME)
 
 $(NAME): $(SRC)
-	cd lib/my && make
-	epiclang $(SRC) -g -o $(NAME) -L. -lshell -I./include -L./lib/my -lmy -g
+	make -C lib/my
+	epiclang $(SRC) -o lib_hashtable -I./include -L./lib/my -lmy -g
 
 clean:
 	rm -f $(OBJ)
