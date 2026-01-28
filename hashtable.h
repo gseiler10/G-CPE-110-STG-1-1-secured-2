@@ -8,8 +8,16 @@
 #ifndef HASHTABLE_H
     #define HASHTABLE_H
 
+typedef struct hashnode_s {
+    char *key;
+    char *value;
+    struct hashnode_s *next;
+} hashnode_t;
+
 typedef struct hashtable_s {
-    // Your code here
+    int size;
+    int (*hash)(char *, int);
+    hashnode_t **buckets;
 } hashtable_t;
 
 // Hash function
