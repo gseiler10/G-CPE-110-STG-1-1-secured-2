@@ -25,6 +25,13 @@ typedef struct hashtable_s {
     linked_array_t **array;
 } hashtable_t;
 
+typedef struct value_s {
+    int index;
+    int hashed;
+    linked_array_t *current;
+    linked_array_t *prev;
+} value_t;
+
 // Hash function
 int hash(char *key, int len);
 
