@@ -9,6 +9,7 @@ SRC	=	insert.c	\
 		dump.c	\
 		hash_function.c	\
 		hashtable.c	\
+		my_add.c \
 		lib/my/my_compute_power_rec.c	\
 		lib/my/my_compute_square_root.c	\
 		lib/my/my_find_prime_sup.c	\
@@ -50,12 +51,14 @@ SRC	=	insert.c	\
 
 OBJ	=	$(SRC:.c=.o)
 
-NAME	=	lib_hashtable
+NAME	=	libhashtable
 
 all:	$(NAME)
 
 $(NAME): $(SRC)
-	epiclang $(SRC) -o lib_hashtable -I./include -L./lib/my -lmy -g
+	epiclang $(SRC) -c -g
+	ar rcs libhashtable.a *.o
+	rm *.o
 
 clean:
 	rm -f $(OBJ)

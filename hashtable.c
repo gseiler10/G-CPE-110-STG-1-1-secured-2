@@ -15,16 +15,16 @@ hashtable_t *new_hashtable(int (*hash)(char *, int), int len)
 
     if (!hash || len <= 0)
         return NULL;
-    ht = malloc(sizeof(hashtable_t));
+    ht = malloc(sizeof(hashtable_t *) * len);
     if (!ht)
         return NULL;
     ht->size = len;
-    ht->hash = &hash;
-    ht->buckets = malloc(sizeof(hashnode_t *) * len);
-    if (!ht->buckets)
+    ht->hash = hash;
+    ht->array = malloc(sizeof(linked_array_t *) * len);
+    if (!ht->array)
         return NULL;
     while (i < len) {
-        ht->buckets[i] = NULL;
+        ht->array[i] = NULL;
         i++;
     }
     return ht;
