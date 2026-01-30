@@ -38,5 +38,7 @@ int ht_delete(hashtable_t *ht, char *key);
 char *ht_search(hashtable_t *ht, char *key);
 void ht_dump(hashtable_t *ht);
 int add_linked_list(linked_array_t **array, int hashed, char *value);
+char *my_strdup(char const *src);
+int my_strlen(char const *str);
 
 #endif /* HASHTABLE_H */
