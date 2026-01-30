@@ -15,7 +15,7 @@ int add_linked_list(linked_array_t **array, int hashed, char *value)
     linked_array_t *cp_array = malloc(sizeof(linked_array_t));
 
     cp_array->hashed_key = hashed;
-    cp_array->value = strdup(value);
+    cp_array->value = value;
     cp_array->next = *array;
     *array = cp_array;
     return 0;
