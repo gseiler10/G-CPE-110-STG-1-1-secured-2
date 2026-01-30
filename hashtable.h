@@ -8,16 +8,21 @@
 #ifndef HASHTABLE_H
     #define HASHTABLE_H
 
-typedef struct hashnode_s {
-    char *key;
+    #define FIRST_NUM11 11
+    #define FIRST_NUM34 34
+    #define FIRST_NUM47 47
+    #define INT_MAX 2147483647
+
+typedef struct linked_array_s {
+    int hashed_key;
     char *value;
-    struct hashnode_s *next;
-} hashnode_t;
+    struct linked_array_s *next;
+} linked_array_t;
 
 typedef struct hashtable_s {
     int size;
     int (*hash)(char *, int);
-    hashnode_t **buckets;
+    linked_array_t **array;
 } hashtable_t;
 
 // Hash function
@@ -32,5 +37,6 @@ int ht_insert(hashtable_t *ht, char *key, char *value);
 int ht_delete(hashtable_t *ht, char *key);
 char *ht_search(hashtable_t *ht, char *key);
 void ht_dump(hashtable_t *ht);
+int add_linked_list(linked_array_t **array, int hashed, char *value);
 
 #endif /* HASHTABLE_H */

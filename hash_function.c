@@ -7,22 +7,7 @@
 
 #include "include/my.h"
 #include "hashtable.h"
-
-int make_this_random(unsigned value, int len)
-{
-    unsigned long random = value << 2;
-
-    value = value & MIDDLE_LONG;
-    if (len % 2 != 0)
-        value = value ^ (value / 2);
-    if (len % 2 == 0)
-        value = value | (value / value * 2);
-    if (len <= 5)
-        value = value ^ (value % 4);
-    else
-        value = value | (value / 5);
-    return value;
-}
+#include <stdio.h>
 
 int char_to_value(char letter)
 {
@@ -34,25 +19,22 @@ int char_to_value(char letter)
 unsigned long get_key(char *key, int len)
 {
     int i = 0;
-    unsigned long a = 0;
+    unsigned long a = 5381;
 
     for (; key[i] != '\0'; i++) {
-        a = a + char_to_value(key[i]);
-        a = a * a;
+        a = ((a << 5) + a) ^ char_to_value(key[i]);
     }
     return a;
 }
 
 int hash(char *key, int len)
 {
-    unsigned long value = get_key(key, my_strlen(key));
-    int my_hash = make_this_random(value, my_strlen(key));
+    unsigned long val = get_key(key, len);
 
-    return my_hash;
-}
-
-int main(void)
-{
-    my_printf("%lu", hash("ROM ", 20));
-    return 0;
+    val ^= (val >> 16);
+    val *= 0x85ebca6b;
+    val ^= (val >> 13);
+    val *= 0xc2b2ae35;
+    val ^= (val >> 16);
+    return (int)(val & 0x7FFFFFFF);
 }
