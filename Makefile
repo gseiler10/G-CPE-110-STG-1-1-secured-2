@@ -12,6 +12,8 @@ SRC	=	insert.c	\
 		my_add.c \
 		my_strdup.c	\
 		search.c	\
+		delete.c	\
+		delete_hashtable.c \
 		lib/my/my_compute_power_rec.c	\
 		lib/my/my_compute_square_root.c	\
 		lib/my/my_find_prime_sup.c	\
